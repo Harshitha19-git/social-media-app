@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Social Media App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<div id="followModal" class="modal" style="display:none;">
+  <div class="modal-content">
+
+    <span
+      style="float:right;cursor:pointer;font-size:24px;"
+      onclick="closeFollowModal()">
+      &times;
+    </span>
+
+    <h3 id="followModalTitle"></h3>
+
+    <div id="followModalList"></div>
+
+  </div>
+</div>
+<body>
+
+  <!-- AUTH SCREEN -->
+  <div id="authScreen">
+
+    <div class="auth-card">
+      <h1>SocialHub 🚀</h1>
+
+      <h2>Register</h2>
+
+      <input id="regUsername" placeholder="Username">
+      <input id="regEmail" placeholder="Email">
+      <input id="regPassword" type="password" placeholder="Password">
+
+      <button onclick="register()">Register</button>
+
+      <hr>
+
+      <h2>Login</h2>
+
+      <input id="loginEmail" placeholder="Email">
+      <input id="loginPassword" type="password" placeholder="Password">
+
+      <button onclick="login()">Login</button>
+    </div>
+
+  </div>
+
+  <!-- APP SCREEN -->
+  <div id="appScreen" style="display:none;">
+
+    <!-- FEED -->
+    <div id="feedSection" class="section">
+
+      <div class="home-header">
+        <h2>Welcome to SocialHub 🚀</h2>
+        <p>Connect, share and discover what's happening.</p>
+      </div>
+
+      <div id="feed"></div>
+
+    </div>
+
+    <!-- SEARCH -->
+    <div id="searchSection" class="section" style="display:none;">
+
+      <h2>Search Users</h2>
+
+      <input id="searchUser" placeholder="Search user">
+
+      <button onclick="searchUser()">Search</button>
+
+      <div id="searchResults"></div>
+
+    </div>
+
+    <!-- CREATE -->
+    <div id="createSection" class="section" style="display:none;">
+
+      <h2>Create Post</h2>
+
+      <input id="caption" placeholder="What's on your mind?">
+      <input id="image" type="file">
+
+      <button onclick="createPost()">Post</button>
+
+    </div>
+
+    <!-- PROFILE -->
+    <div id="profileSection" class="section" style="display:none;">
+
+      <h2>My Profile</h2>
+
+      <div id="profileInfo">
+        <div id="followList"></div>
+
+        <img
+  id="profilePic"
+  src="https://i.pravatar.cc/150"
+  width="120"
+  style="border-radius:50%;display:block;margin:auto;"
+>
+
+        <h3 id="profileName"
+    style="text-align:center;margin-top:10px;">
+  My Profile
+</h3>
+
+<button onclick="openEditProfile()">
+  Edit Profile
+</button>
+<p id="updateMessage" style="text-align:center; margin-top:10px;"></p>
+<p id="profileStats"></p>
+
+      </div>
+
+      <button onclick="loadMyPosts()">My Posts</button>
+
+      <!-- ✅ FIXED GRID CONTAINER -->
+      <div id="myPosts" class="profile-posts"></div>
+
+      <!-- Logout (kept inside profile for better UI) -->
+      <div class="profile-actions">
+        <button onclick="logout()" class="logout-btn">Logout</button>
+      </div>
+
+    </div>
+    <div id="userProfileSection" class="section" style="display:none;">
+
+  <div id="userProfileInfo"></div>
+
+  <div id="userProfilePosts" class="profile-posts"></div>
+
+</div>
+
+    <!-- BOTTOM NAV -->
+    <div class="bottom-nav">
+
+      <button onclick="showFeed()">🏠</button>
+      <button onclick="showSearch()">🔍</button>
+      <button onclick="showCreate()">➕</button>
+      <button onclick="showProfile()">👤</button>
+
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+  <!-- POST MODAL -->
+<div id="postModal" class="modal" style="display:none;">
+  <div class="modal-content">
+    <span class="close" onclick="closePost()">&times;</span>
+    <img id="modalImage" />
+    <p id="modalCaption"></p>
+  </div>
+</div>
+<!-- POST POPUP -->
+<div id="postModal" class="modal" style="display:none;">
+  <div class="modal-content">
+
+    <span class="close" onclick="closePost()">&times;</span>
+
+    <img id="modalImage" />
+
+    <p id="modalCaption"></p>
+
+    <div class="post-stats">
+      <span id="modalLikes">0 Likes</span>
+      <span id="modalComments">0 Comments</span>
+    </div>
+
+    <button id="likeBtn" onclick="toggleLike()">Like ❤️</button>
+
+  </div>
+</div>
+<div id="editProfileModal" class="modal" style="display:none;">
+  <div class="modal-content">
+    <h3>Edit Profile</h3>
+
+    <input
+      id="newUsername"
+      placeholder="Enter new username"
+    >
+
+    <button onclick="saveProfile()">Save</button>
+    <button onclick="closeEditProfile()">Cancel</button>
+  </div>
+</div>
+
+</body>
+</html>
