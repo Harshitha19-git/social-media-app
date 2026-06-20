@@ -135,14 +135,17 @@ npm install
 
 ---
 
-### 3️⃣ Environment Setup
-Create `.env` file:
+## 3️⃣ Environment Setup
 
-PORT=5000  
-MONGO_URI=mongodb+srv://<username>:<password>@cluster0.mongodb.net/socialmedia  
-JWT_SECRET=your_secret_key  
+Create a `.env` file in the root directory:
 
----
+```env
+PORT=5000
+
+MONGO_URI=mongodb+srv://<username>:<password>@cluster0.mongodb.net/socialmedia
+
+JWT_SECRET=your_secret_key
+```
 
 ### 4️⃣ Start Backend
 node server/server.js  
